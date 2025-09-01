@@ -10,6 +10,9 @@ import { router as documentaries } from "./src/routes/documentaries.js";
 import { router as roadmaps } from "./src/routes/roadmap.js";
 import { router as community } from "./src/routes/community.js";
 import { router as users } from "./src/routes/users.js";
+import { router as online_courses } from "./src/routes/online_courses.js";
+import { router as modules } from "./src/routes/modules.js";
+import { router as certifications } from "./src/routes/certifications.js";
 
 const app = express();
 app.use(cors());
@@ -25,6 +28,9 @@ app.use("/api/documentaries", documentaries);
 app.use("/api/roadmaps", roadmaps);
 app.use("/api/community", community);
 app.use("/api/users", users);
+app.use("/api/online-courses", online_courses);
+app.use("/api/modules", modules);
+app.use("/api/certifications", certifications);
 
 app.get("/api/health", (_, res) => res.json({ ok: true }));
 

@@ -10,7 +10,8 @@ import {
   faGraduationCap,
   faComments,
   faInfoCircle,
-  faBook
+  faBook,
+  faCertificate
 } from '@fortawesome/free-solid-svg-icons';
 
 const Navbar = () => {
@@ -44,10 +45,7 @@ const Navbar = () => {
     { path: '/documentaries', label: 'Documentaries', icon: faBook },
   ];
 
-  const forumDropdownItems = [
-    { path: '/forum', label: 'Community Forum' },
-    { path: '/forum/discussions', label: 'Discussions' },
-  ];
+  // Forum dropdown items removed as requested
 
   return (
     <nav className="bg-white shadow-lg sticky top-0 z-50">
@@ -81,41 +79,18 @@ const Navbar = () => {
               </Link>
             ))}
 
-            {/* Forum Dropdown */}
-            <div className="relative" ref={dropdownRef}>
-              <button
-                onClick={toggleDropdown}
-                className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
-                  location.pathname.startsWith('/forum')
-                    ? 'text-primary-600 bg-primary-50'
-                    : 'text-gray-700 hover:text-primary-600 hover:bg-gray-50'
-                }`}
-              >
-                <FontAwesomeIcon icon={faComments} className="text-sm" />
-                <span>Forum</span>
-                <FontAwesomeIcon 
-                  icon={faChevronDown} 
-                  className={`text-xs transform transition-transform duration-200 ${
-                    isDropdownOpen ? 'rotate-180' : ''
-                  }`} 
-                />
-              </button>
-
-              {isDropdownOpen && (
-                <div className="absolute top-full left-0 mt-1 w-48 bg-white rounded-md shadow-lg border border-gray-200 py-1 z-50">
-                  {forumDropdownItems.map((item) => (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      onClick={() => setIsDropdownOpen(false)}
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-600"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+            {/* Forum Link (without dropdown) */}
+            <Link
+              to="/forum"
+              className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
+                location.pathname.startsWith('/forum')
+                  ? 'text-primary-600 bg-primary-50'
+                  : 'text-gray-700 hover:text-primary-600 hover:bg-gray-50'
+              }`}
+            >
+              <FontAwesomeIcon icon={faComments} className="text-sm" />
+              <span>Forum</span>
+            </Link>
 
             <Link
               to="/about"
@@ -168,21 +143,18 @@ const Navbar = () => {
                 </Link>
               ))}
 
-              {forumDropdownItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={closeMobile}
-                  className={`flex items-center space-x-2 px-3 py-2 rounded-md text-base font-medium transition-colors duration-200 ${
-                    isActiveLink(item.path)
-                      ? 'text-primary-600 bg-primary-50'
-                      : 'text-gray-700 hover:text-primary-600 hover:bg-gray-50'
-                  }`}
-                >
-                  <FontAwesomeIcon icon={faComments} />
-                  <span>{item.label}</span>
-                </Link>
-              ))}
+              <Link
+                to="/forum"
+                onClick={closeMobile}
+                className={`flex items-center space-x-2 px-3 py-2 rounded-md text-base font-medium transition-colors duration-200 ${
+                  isActiveLink('/forum')
+                    ? 'text-primary-600 bg-primary-50'
+                    : 'text-gray-700 hover:text-primary-600 hover:bg-gray-50'
+                }`}
+              >
+                <FontAwesomeIcon icon={faComments} />
+                <span>Forum</span>
+              </Link>
 
               <Link
                 to="/about"

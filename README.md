@@ -21,8 +21,9 @@ A comprehensive online learning platform built with React.js, Tailwind CSS, and 
 ### 🤝 Community Features
 - **Discussion Forum**: Community-driven Q&A platform
 - **Guest System**: No authentication required - accessible to everyone
-- **Social Integration**: Links to various social media platforms
+- **Social Integration**: Links to various social media platforms (GitHub, LinkedIn)
 - **Community Links**: Telegram, Discord, WhatsApp groups
+- **Team Profiles**: Developer profiles with social media links
 
 ### 📚 Content Categories
 - Web Development (Frontend, Backend, Fullstack)
@@ -38,7 +39,7 @@ A comprehensive online learning platform built with React.js, Tailwind CSS, and 
 - **React.js** - Component-based UI framework
 - **React Router Dom** - Client-side routing
 - **Tailwind CSS** - Utility-first CSS framework
-- **Font Awesome** - Icon library
+- **Font Awesome** - Icon library (including brand icons for social media)
 - **Axios** - HTTP client for API calls
 - **Vite** - Build tool and development server
 
@@ -57,7 +58,8 @@ A comprehensive online learning platform built with React.js, Tailwind CSS, and 
 - `forums` - Discussion categories
 - `posts` & `comments` - Community discussions
 - `documentaries` - External resource links
-- `about_us` & `contacts` - Platform information
+- `about_us` - Platform information with JSON-formatted social media links
+- `contacts` - Contact information
 
 ## 📦 Installation & Setup
 
@@ -162,10 +164,10 @@ A comprehensive online learning platform built with React.js, Tailwind CSS, and 
 
 ### ℹ️ About Page
 - Platform mission and vision
-- Team information
+- Team information with GitHub and LinkedIn integration
 - Company timeline
 - Contact details
-- Social media links
+- Social media links with Font Awesome icons
 
 ### 💬 Forum (Future)
 - Discussion categories
@@ -240,6 +242,10 @@ This project is open source and available under the MIT License. Feel free to us
 - **Location**: Indonesia
 
 ## 🎯 Future Roadmap
+
+### Implemented Features
+- **Social Media Integration**: GitHub and LinkedIn links for team members
+- **Enhanced About Page**: Improved team information display
 
 ### Planned Features
 - **User Authentication**: Optional user accounts

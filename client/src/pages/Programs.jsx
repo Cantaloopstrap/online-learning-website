@@ -12,6 +12,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { useApi } from '../hooks/useApi';
 import { programsApi } from '../services/apiService';
+import { onlineCoursesApi } from '../services/apiService';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import ErrorMessage from '../components/common/ErrorMessage';
 import SkeletonLoader from '../components/common/SkeletonLoader';
@@ -23,6 +24,7 @@ const Programs = () => {
   const [sortBy, setSortBy] = useState('title');
   
   const { data: programs, loading, error, refetch } = useApi(programsApi.getAll);
+  const { data: onlineCourses, loading: onlineCoursesLoading, error: onlineCoursesError } = useApi(onlineCoursesApi.getAll);
 
   // Filter and sort programs
   const filteredAndSortedPrograms = programs
@@ -277,6 +279,30 @@ const Programs = () => {
             </Link>
           </div>
         </div>
+      </section>
+      {/* Online Courses Section */}
+      <section className="mt-12">
+        <h2 className="text-xl font-bold mb-4">Online Courses</h2>
+        {onlineCoursesLoading ? (
+          <SkeletonLoader count={3} />
+        ) : onlineCoursesError ? (
+          <ErrorMessage message="Failed to load online courses." />
+        ) : onlineCourses && onlineCourses.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {onlineCourses.map(course => (
+              <div key={course.id} className="bg-white rounded-lg shadow p-4 flex flex-col">
+                <h3 className="text-lg font-semibold mb-2">{course.title}</h3>
+                {course.youtube_link && (
+                  <a href={course.youtube_link} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline flex items-center">
+                    <FontAwesomeIcon icon={faPlay} className="mr-2" />Watch on YouTube
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-gray-500">No online courses available.</p>
+        )}
       </section>
     </div>
   );

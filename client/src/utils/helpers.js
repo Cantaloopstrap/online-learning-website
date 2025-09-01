@@ -84,14 +84,30 @@ export const copyToClipboard = async (text) => {
   }
 };
 
-// Parse roadmap steps from string
-export const parseRoadmapSteps = (stepsString) => {
-  if (!stepsString) return [];
-  return stepsString.split('->').map((step, index) => ({
-    id: index + 1,
-    title: step.trim().replace(/^\d+\.\s*/, ''),
-    completed: false
-  }));
+// Parse roadmap steps from string or array
+export const parseRoadmapSteps = (steps) => {
+  if (!steps) return [];
+  
+  // If steps is already an array, return formatted array
+  if (Array.isArray(steps)) {
+    return steps.map((step, index) => ({
+      id: index + 1,
+      title: typeof step === 'string' ? step.trim().replace(/^\d+\.\s*/, '') : step.title || `Step ${index + 1}`,
+      completed: step.completed || false
+    }));
+  }
+  
+  // If steps is a string, split by arrow and format
+  if (typeof steps === 'string') {
+    return steps.split('->').map((step, index) => ({
+      id: index + 1,
+      title: step.trim().replace(/^\d+\.\s*/, ''),
+      completed: false
+    }));
+  }
+  
+  // If steps is an object but not an array, return empty array
+  return [];
 };
 
 // Get progress color based on percentage

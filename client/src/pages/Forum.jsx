@@ -127,10 +127,12 @@ const Forum = () => {
               dan saling membantu dalam journey pembelajaran programming.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-white text-primary-600 hover:bg-gray-100">
-                <FontAwesomeIcon icon={faPlus} className="mr-2" />
-                Buat Diskusi Baru
-              </Button>
+              <Link to="/forum/post/new">
+                <Button size="lg" className="bg-white text-primary-600 hover:bg-gray-100">
+                  <FontAwesomeIcon icon={faPlus} className="mr-2" />
+                  Buat Diskusi Baru
+                </Button>
+              </Link>
               <Button variant="outlineWhite" size="lg">
                 <FontAwesomeIcon icon={faSearch} className="mr-2" />
                 Cari Topik
@@ -274,27 +276,29 @@ const Forum = () => {
                 </div>
 
                 <div className="divide-y divide-gray-100">
-                  {recentTopics.map((topic) => (
-                    <div key={topic.id} className="p-6 hover:bg-gray-50 transition-colors">
+                  {filteredPosts?.map((post) => (
+                    <div key={post.id} className="p-6 hover:bg-gray-50 transition-colors">
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
                           <div className="flex items-center mb-2">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800 mr-2">
-                              {topic.category}
+                              {post.forum_title}
                             </span>
-                            <FontAwesomeIcon icon={faFire} className="text-orange-500 text-sm" />
+                            {post.is_pinned && <FontAwesomeIcon icon={faFire} className="text-orange-500 text-sm" />}
                           </div>
-                          <h4 className="text-lg font-semibold text-gray-900 mb-2 hover:text-primary-600 cursor-pointer">
-                            {topic.title}
-                          </h4>
+                          <Link to={`/forum/post/${post.id}`}>
+                            <h4 className="text-lg font-semibold text-gray-900 mb-2 hover:text-primary-600 cursor-pointer">
+                              {post.title}
+                            </h4>
+                          </Link>
                           <div className="flex items-center text-sm text-gray-500 space-x-4">
-                            <span>by {topic.author}</span>
+                            <span>by {post.user_name || 'Anonymous'}</span>
                             <span className="flex items-center">
                               <FontAwesomeIcon icon={faReply} className="mr-1" />
-                              {topic.replies} replies
+                              {post.reply_count || 0} replies
                             </span>
-                            <span>{topic.views} views</span>
-                            <span>{topic.lastActivity}</span>
+                            <span>{post.view_count || 0} views</span>
+                            <span>{formatDate(post.created_at)}</span>
                           </div>
                         </div>
                         <div className="flex space-x-2">
@@ -367,10 +371,12 @@ const Forum = () => {
               <div className="bg-white rounded-xl shadow-lg p-6">
                 <h3 className="text-xl font-bold text-gray-900 mb-4">Quick Actions</h3>
                 <div className="space-y-3">
-                  <Button fullWidth variant="outline">
-                    <FontAwesomeIcon icon={faPlus} className="mr-2" />
-                    New Discussion
-                  </Button>
+                  <Link to="/forum/post/new">
+                    <Button fullWidth variant="outline">
+                      <FontAwesomeIcon icon={faPlus} className="mr-2" />
+                      New Discussion
+                    </Button>
+                  </Link>
                   <Button fullWidth variant="ghost">
                     <FontAwesomeIcon icon={faSearch} className="mr-2" />
                     Search Topics

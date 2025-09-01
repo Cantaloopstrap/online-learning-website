@@ -9,6 +9,20 @@ export const programsApi = {
   getCertification: (id) => api.get(`/programs/${id}/certification`),
 };
 
+// Modules API
+export const modulesApi = {
+  getAll: () => api.get('/modules'),
+  getById: (id) => api.get(`/modules/${id}`),
+  getByProgramId: (programId) => api.get(`/modules/program/${programId}`),
+};
+
+// Certifications API
+export const certificationsApi = {
+  getAll: () => api.get('/certifications'),
+  getById: (id) => api.get(`/certifications/${id}`),
+  getByProgramId: (programId) => api.get(`/certifications/program/${programId}`),
+};
+
 // Roadmaps API
 export const roadmapsApi = {
   getAll: () => api.get('/roadmaps'),
@@ -64,4 +78,10 @@ export const communityApi = {
 export const usersApi = {
   getAll: () => api.get('/users'),
   create: (data) => api.post('/users', data),
+};
+
+// Online Courses API
+export const onlineCoursesApi = {
+  getAll: () => api.get('/online-courses'),
+  getByProgramId: (programId) => api.get(`/online-courses/program/${programId}`),
 };
